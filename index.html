@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town of Del Norte, Colorado | Demo Website Concept by DynamicDuo LLC</title>
+<meta name="description" content="Concept redesign of the official Town of Del Norte, Colorado municipal website, built to WCAG 2.1 AA and Colorado HB21-1110.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231B3A2F'/%3E%3Cpath d='M8 44 L24 20 L34 34 L42 24 L56 44 Z' fill='%23E8C27A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="demo-strip" role="region" aria-label="Demo notice">
+  <div class="wrap">
+    <span><strong>Proposal concept preview</strong><span class="long"> · Prepared by DynamicDuo LLC for the Town of Del Norte Website RFP. Content from delnortecolorado.com; “Sample preview item” marks placeholders.</span></span>
+    <button type="button" id="alertToggle" aria-controls="alertBanner" aria-pressed="false">Demo: Preview Alert Banner</button>
+  </div>
+</div>
+
+<div class="utility">
+  <div class="wrap">
+    <span>Town Hall · 140 Spruce Street, Del Norte, CO 81132 · <a href="tel:7196572708">719-657-2708</a></span>
+    <ul>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#employment">Employment</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="https://www.delnortecolorado.com/town-talk/">Town Talk News</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="alert" id="alertBanner" role="alert" hidden>
+  <div class="wrap">
+    <span class="tag">URGENT</span>
+    <p><strong>[Sample preview item] Winter storm notice:</strong> Public Works is plowing major arterial and residential streets. Please move vehicles off signed snow routes. Water &amp; sewer emergency after hours: <a href="tel:7198509911">719-850-9911</a>.</p>
+    <button type="button" id="alertClose" aria-label="Dismiss urgent alert">Dismiss</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="#main" aria-label="Town of Del Norte, Colorado home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#1B3A2F"/><circle cx="44" cy="19" r="5" fill="#E8C27A"/><path d="M6 46 L24 18 L35 34 L43 23 L58 46 Z" fill="#F3EFE4"/><path d="M20 24 L24 18 L28.5 24.5 L25.5 23 L23.5 26 Z" fill="#C8963E"/><path d="M4 50 C16 46 26 54 36 50 C46 46 54 52 60 49" stroke="#7FB3BF" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span><b>Town of Del Norte</b><small>Colorado · Rio Grande County</small></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Primary">
+      <ul>
+        <li><a href="#government">Government</a></li>
+        <li><a href="#meetings">Agendas &amp; Minutes</a></li>
+        <li><a href="#services">Services &amp; Forms</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hd-actions">
+      <button type="button" class="icon-btn" id="searchJump" aria-label="Go to site search">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M20 20 L16.2 16.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-controls="mainNav" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Gateway to the San Luis Valley · On the Rio Grande</span>
+        <h1 id="heroTitle">Welcome to the Town of Del&nbsp;Norte, Colorado</h1>
+        <p class="lead">Find Town Board agendas, pay your utility bill, download permits and forms, and reach the people who serve our community, all in a few clicks.</p>
+        <div class="search" role="search">
+          <label for="siteSearch">Search the Town website</label>
+          <div class="search-row">
+            <input type="search" id="siteSearch" autocomplete="off" placeholder="Try “water bill”, “agenda”, “business license”…" aria-describedby="searchHelp" aria-controls="searchResults">
+            <button type="submit" id="searchBtn">Search</button>
+          </div>
+          <p id="searchHelp" class="sr-only">Results appear as you type. Use Tab to move through results.</p>
+          <div class="chips" aria-label="Popular searches"><span>Popular:</span>
+            <button type="button" data-q="water bill">Pay water bill</button>
+            <button type="button" data-q="agenda">Agendas</button>
+            <button type="button" data-q="permit">Permits</button>
+            <button type="button" data-q="town board">Town Board</button>
+            <button type="button" data-q="employment">Jobs</button>
+          </div>
+          <div class="results" id="searchResults" hidden>
+            <div class="count" id="searchCount" role="status" aria-live="polite"></div>
+            <ul id="searchList"></ul>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-labelledby="nextMeeting">
+        <h2 id="nextMeeting">Next Town Board Meeting</h2>
+        <dl>
+          <dt>When</dt><dd>Wednesday, January 13, 2027 · 6:00–8:00 pm</dd>
+          <dt>Where</dt><dd>Town Hall, 140 Spruce Street</dd>
+          <dt>Online</dt><dd><a href="https://us02web.zoom.us/j/87546017550">Join the Zoom meeting</a> (ID 875 4601 7550)</dd>
+          <dt>Schedule</dt><dd>Second Wednesday of every month at 6:00 pm</dd>
+        </dl>
+      </aside>
+    </div>
+    <svg class="mountains" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 150 L160 70 L250 118 L380 40 L520 120 L640 62 L760 126 L900 52 L1040 122 L1180 76 L1310 128 L1440 84 L1440 190 L0 190 Z" fill="#2F5A48" opacity=".75"/>
+      <path d="M0 170 L200 112 L330 150 L470 96 L610 156 L760 110 L900 160 L1060 106 L1220 156 L1440 118 L1440 190 L0 190 Z" fill="#3E6E58" opacity=".8"/>
+      <path d="M0 190 L0 176 C 240 160 420 186 720 172 C 1000 158 1200 184 1440 168 L1440 190 Z" fill="#F7F3EA"/>
+    </svg>
+  </section>
+
+  <section class="quick" aria-labelledby="quickTitle">
+    <div class="wrap">
+      <h2 id="quickTitle" class="sr-only">Popular services</h2>
+      <div class="quick-grid">
+        <a class="qa" href="https://www.colorado.gov/payment/delnorte"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h5"/></svg></span><b>Pay Utilities</b><small>Water &amp; sewer bill online via Colorado.gov</small></a>
+        <a class="qa" href="#meetings"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><b>Agendas &amp; Minutes</b><small>Town Board and Planning Commission</small></a>
+        <a class="qa" href="#services"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 10h6M9 14h6"/></svg></span><b>Permits &amp; Forms</b><small>Licenses, zoning, events, rentals</small></a>
+        <a class="qa" href="#contact"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Report an Issue</b><small>Contact Town Hall or Public Works</small></a>
+        <a class="qa" href="#parks"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L6 11h3l-4 6h14l-4-6h3z"/><path d="M12 17v5"/></svg></span><b>Parks &amp; Recreation</b><small>Riverfront, trails and area attractions</small></a>
+        <a class="qa" href="#notices"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><b>Public Notices</b><small>Hearings, ordinances and alerts</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="meetings" aria-labelledby="meetingsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker">Government transparency</span><h2 id="meetingsTitle">Agendas, Minutes &amp; Public Notices</h2><p>Browse meeting documents by type and year. Each document lists its meeting date and format, with an accessible summary alongside the PDF.</p></div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="filters" role="group" aria-label="Filter documents by type">
+            <span class="lbl">Type:</span>
+            <button type="button" class="chip" data-type="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-type="agenda" aria-pressed="false">Agendas</button>
+            <button type="button" class="chip" data-type="minutes" aria-pressed="false">Minutes</button>
+            <button type="button" class="chip" data-type="notice" aria-pressed="false">Public Notices</button>
+            <button type="button" class="chip" data-type="planning" aria-pressed="false">Planning Commission</button>
+            <label class="lbl" for="yearFilter" style="margin-left:10px">Year:</label>
+            <select class="sel" id="yearFilter"><option value="all">All years</option><option value="2026" selected>2026</option><option value="2025">2025</option></select>
+          </div>
+          <p class="sr-only" id="docStatus" role="status" aria-live="polite"></p>
+          <ul class="docs" id="docList"></ul>
+          <p class="more-wrap"><button type="button" class="btn btn-outline" id="docMore" aria-controls="docList">Show all documents</button></p>
+          <p style="margin-top:14px"><a href="https://www.delnortecolorado.com/minutes-agendas/">View the full Minutes &amp; Agendas archive on the current Town site →</a></p>
+        </div>
+        <div>
+          <div class="side-card">
+            <h3>Join a Board Meeting</h3>
+            <p>Town Board meetings are open to the public, except executive sessions.</p>
+            <div class="zoom-box">
+              <strong>Zoom:</strong> <a href="https://us02web.zoom.us/j/87546017550">us02web.zoom.us/j/87546017550</a><br>
+              <strong>Meeting ID:</strong> 875 4601 7550<br>
+              <strong>Phone:</strong> +1 719 359 4580
+            </div>
+            <p>Questions about meetings or agendas: Town Clerk’s office, <a href="tel:7196572708">719-657-2708</a>.</p>
+            <a class="btn btn-gold" href="https://www.delnortecolorado.com/forms/">Request to be on an agenda</a>
+          </div>
+          <div class="side-card light" id="notices" style="margin-top:18px">
+            <h3>Current Town Notices</h3>
+            <ul style="padding-left:18px;margin:0">
+              <li><strong>Water payment alert:</strong> The only official online portal for Town utilities is <a href="https://www.colorado.gov/payment/delnorte">colorado.gov/payment/delnorte</a>. The Town is not affiliated with DOXO.com.</li>
+              <li><strong>Watering days:</strong> North of Hwy 160 — Mon, Wed &amp; Sat. South of Hwy 160 — Tue, Thu &amp; Sun. 6–10 a.m. &amp; 6–10 p.m. Fridays: Town parks.</li>
+              <li><strong>Water &amp; sewer emergency after hours:</strong> <a href="tel:7198509911">719-850-9911</a></li>
+              <li><strong>2026 ordinances</strong> 784–788 are posted until added to the <a href="https://www.delnortecolorado.com/ordinances/">Municipal Code</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="alt-bg" aria-labelledby="eventsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker">Calendar</span><h2 id="eventsTitle">Upcoming Meetings &amp; Events</h2><p>Filter by meeting type. Events can be subscribed to from any calendar app once the site is live.</p></div>
+        <div class="filters" role="group" aria-label="Filter events">
+          <button type="button" class="chip" data-ev="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-ev="board" aria-pressed="false">Town Board</button>
+          <button type="button" class="chip" data-ev="planning" aria-pressed="false">Planning</button>
+          <button type="button" class="chip" data-ev="community" aria-pressed="false">Community Events</button>
+        </div>
+      </div>
+      <p class="sr-only" id="evStatus" role="status" aria-live="polite"></p>
+      <ul class="events" id="eventList"></ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">How do I…</span><h2 id="servicesTitle">Permits, Forms &amp; Utilities</h2><p>Download printable applications or use the Town’s online fillable forms. Utility rates and payment options are listed alongside.</p></div></div>
+      <div class="forms-grid">
+        <div>
+          <p class="note"><strong>Building permits:</strong> The Town of Del Norte does not issue building permits. Contact the Rio Grande County Department of Building Safety at <a href="tel:7196579472">719-657-9472</a>.</p>
+          <div class="form-search"><label for="formFilter"><strong>Find a form</strong></label><input type="search" id="formFilter" placeholder="Filter forms, e.g. fence, rental, license"></div>
+          <p class="sr-only" id="formStatus" role="status" aria-live="polite"></p>
+          <ul class="cards" id="formList"></ul>
+        </div>
+        <div>
+          <div class="side-card light" id="utilities">
+            <h3>Utilities &amp; Billing</h3>
+            <p>Pay online by credit card or check through the Colorado State Government payment site (choose “Town of Del Norte Utility Payment”), in person at the Town Hall window (cash, check, money order, debit or credit), or by mail to P.O. Box 249.</p>
+            <p><a class="btn btn-gold" href="https://www.colorado.gov/payment/delnorte">Pay Utilities Online</a></p>
+            <table>
+              <caption>Water &amp; sewer rates (monthly)</caption>
+              <thead><tr><th scope="col">Rate class</th><th scope="col">Water base</th><th scope="col">Sewer flat</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Residential</th><td>$38.74 + $2.14 / 1,000 gal</td><td>$67.85</td></tr>
+                <tr><th scope="row">Commercial</th><td>$41.22 + $2.76 / 1,000 gal</td><td>$67.85</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:8px;font-size:.88rem">Plus $11.00 monthly Water Improvement Fee. <a href="https://www.delnortecolorado.com/utilities/">Full rate schedule</a></p>
+          </div>
+          <div class="side-card light" style="margin-top:18px" id="trash">
+            <h3>Streets, Snow &amp; Town Upkeep</h3>
+            <p>Public Works maintains Town streets, drainage, water and sewer systems, and plows snow from arterial and residential streets. Report problems to Public Works at <a href="tel:7196573114">719-657-3114</a>.</p>
+            <p>Residents are responsible for keeping weeds in check in yards, alleys, and right-of-ways. Public Works sprays for mosquito control on Tuesday and Thursday evenings, weather permitting, from about June 1 through the end of August.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="government" class="alt-bg" aria-labelledby="govTitle">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Board of Trustees</span><h2 id="govTitle">Town Board</h2><p>Del Norte is a statutory town governed by a Mayor and six Trustees, all elected at-large to staggered four-year terms. The Board meets the second Wednesday of every month at 6:00 pm at Town Hall.</p></div></div>
+      <ul class="people" id="boardList"></ul>
+    </div>
+  </section>
+
+  <section id="departments" aria-labelledby="deptTitle">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Who to call</span><h2 id="deptTitle">Departments &amp; Staff Directory</h2><p>Direct contact information for Town departments and Rio Grande County offices located in Del Norte.</p></div></div>
+      <div class="dept-grid" id="deptGrid"></div>
+      <div id="employment" style="margin-top:26px" class="side-card light">
+        <h3>Employment Opportunities</h3>
+        <p>Current opening listed on the Town site: <strong>Town of Del Norte Finance Office / Town Treasurer</strong>. Applications for future Police Department openings are also accepted. <a href="https://www.delnortecolorado.com/employment/">View job openings and applications →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" class="alt-bg" aria-labelledby="commTitle">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Live, work &amp; visit</span><h2 id="commTitle">Economic Development, Parks &amp; Recreation</h2></div></div>
+      <div class="split">
+        <article class="feature" id="econ">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 600 170" preserveAspectRatio="xMidYMid slice"><path d="M0 130 L120 50 L200 110 L300 30 L420 120 L520 60 L600 120 L600 170 L0 170Z" fill="#E8C27A" opacity=".35"/><rect x="60" y="95" width="40" height="60" fill="#F3EFE4" opacity=".8"/><rect x="110" y="80" width="50" height="75" fill="#F3EFE4" opacity=".65"/><rect x="170" y="105" width="36" height="50" fill="#F3EFE4" opacity=".8"/><rect x="215" y="88" width="44" height="67" fill="#F3EFE4" opacity=".7"/></svg></div>
+          <div class="body">
+            <h3>Starting a Business in Del Norte</h3>
+            <p>Del Norte is the Rio Grande County seat. According to the Town’s community profile, government accounts for about 40% of local jobs and health services about 20%. Find the Business License Application, small business development resources, and the Del Norte and Rio Grande County profiles.</p>
+            <p><a class="btn btn-outline" href="https://www.delnortecolorado.com/starting-a-business-in-del-norte/">Start a Business</a> <a href="https://www.delnortechamber.org/">Del Norte Chamber</a></p>
+          </div>
+        </article>
+        <article class="feature" id="parks">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 600 170" preserveAspectRatio="xMidYMid slice"><path d="M0 120 L150 40 L240 100 L350 25 L470 110 L600 55 L600 170 L0 170Z" fill="#F3EFE4" opacity=".25"/><path d="M0 140 C 150 120 300 160 600 130 L600 170 L0 170Z" fill="#7FB3BF" opacity=".7"/></svg></div>
+          <div class="body">
+            <h3>Parks, Riverfront &amp; Trails</h3>
+            <p>The Del Norte Riverfront Project improves recreation, river access, and riparian habitat on the Rio Grande near North Park. Nearby favorites include Elephant Rocks, the BLM Bishop Rock area, and Del Norte Trails. Town parks are watered on Fridays.</p>
+            <p><a class="btn btn-outline" href="https://www.delnortecolorado.com/area-attractions-recreation/">Area Attractions &amp; Recreation</a> <a href="http://delnortetrails.org/">Del Norte Trails</a></p>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:26px">
+        <h3>Town Projects</h3>
+        <ul class="cards projects-grid" id="projects">
+          <li><b>Sidewalk Replacement Program</b><a href="https://www.delnortecolorado.com/sidewalk-replacement-program/">Project details</a></li>
+          <li><b>Electric Utility Upgrade Project</b><a href="https://www.delnortecolorado.com/electric-utility-upgrade-project/">Project details</a></li>
+          <li><b>Water System Improvement Project</b><a href="https://www.delnortecolorado.com/water-system-improvement-project/">Project details</a></li>
+          <li><b>Downtown Revitalization Project</b><a href="https://www.delnortecolorado.com/downtown-revitalization-project/">Project details</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq">
+      <span class="kicker">Questions</span><h2 id="faqTitle">Frequently Asked Questions</h2>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <section id="accessibility" class="access" aria-labelledby="a11yTitle">
+    <div class="wrap access-grid">
+      <div>
+        <span class="kicker" style="color:#E8C27A">Accessibility</span>
+        <h2 id="a11yTitle">Accessibility Statement</h2>
+        <p>The Town of Del Norte is committed to making its website usable by everyone, including people with visual, auditory, motor, and cognitive disabilities. This concept site is built to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, the technical standard referenced by Colorado House Bill 21-1110 and the State’s accessibility rules for government websites.</p>
+        <ul class="checks">
+          <li>Skip link and landmark regions</li>
+          <li>Logical heading structure</li>
+          <li>Text contrast of at least 4.5:1</li>
+          <li>Visible keyboard focus indicators</li>
+          <li>Full keyboard operation of menus, filters, search and accordions</li>
+          <li>ARIA states announced to screen readers</li>
+          <li>Reflow to 320 px without horizontal scrolling</li>
+          <li>Respects reduced-motion preferences</li>
+          <li>HTML summaries offered alongside PDF documents</li>
+          <li>Labeled form fields and error messages</li>
+        </ul>
+        <p style="margin-top:16px">If you need information in another format or encounter a barrier, contact Town Hall at <a href="tel:7196572708">719-657-2708</a> or P.O. Box 249, Del Norte, CO 81132.</p>
+      </div>
+      <form id="a11yForm" novalidate aria-labelledby="a11yFormTitle">
+        <h3 id="a11yFormTitle">Accessibility Feedback</h3>
+        <p style="font-size:.9rem;margin:0">Tell us about any barrier you found. <span class="req">*</span> Required</p>
+        <label for="a11yName">Your name</label><input id="a11yName" name="name" autocomplete="name">
+        <label for="a11yEmail">Email <span class="req" aria-hidden="true">*</span><span class="sr-only">required</span></label><input id="a11yEmail" name="email" type="email" autocomplete="email" required aria-describedby="a11yErr">
+        <label for="a11yMsg">What happened? <span class="req" aria-hidden="true">*</span><span class="sr-only">required</span></label><textarea id="a11yMsg" name="msg" rows="4" required aria-describedby="a11yErr"></textarea>
+        <p id="a11yErr" role="alert" style="color:#8A2E1E;font-weight:700;margin:8px 0 0"></p>
+        <p style="margin:12px 0 0"><button class="btn btn-gold" type="submit">Send Feedback</button></p>
+        <p style="font-size:.82rem;color:var(--muted);margin:8px 0 0">Demo only: this form does not transmit data.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="kicker">Visit or call</span><h2 id="contactTitle">Contact &amp; Directions to Town Hall</h2></div></div>
+      <div class="split">
+        <div class="side-card light">
+          <h3>Del Norte Town Hall</h3>
+          <address style="font-style:normal">140 Spruce Street<br>P.O. Box 249<br>Del Norte, CO 81132</address>
+          <p style="margin-top:10px">Phone: <a href="tel:7196572708">719-657-2708</a><br>Fax: 719-657-2035<br>Email: <a href="mailto:tdnadministrator@delnortecolorado.com">Town Administrator</a></p>
+          <p><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=140+Spruce+Street+Del+Norte+CO+81132">Get directions on Google Maps</a></p>
+        </div>
+        <div class="side-card light">
+          <h3>Report an Issue or Share a Suggestion</h3>
+          <p>Public Works welcomes reports of problems and suggestions. During business hours call Town Hall at 719-657-2708 or the Town Shop at 719-850-1968. After hours and weekends for water and sewer emergencies: 719-850-9911.</p>
+          <p>Public Works: 525 Oak Street · Monday–Thursday, 7:00 a.m.–5:00 p.m.</p>
+          <p><a class="btn btn-outline" href="https://www.delnortecolorado.com/public-works/">Contact Public Works</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Town of Del Norte</h2>
+        <address style="font-style:normal">140 Spruce Street · P.O. Box 249<br>Del Norte, CO 81132<br><a href="tel:7196572708">719-657-2708</a></address>
+        <p style="margin-top:10px">Rio Grande County · San Luis Valley, Colorado</p>
+      </div>
+      <div><h2>Government</h2><ul><li><a href="#government">Town Board</a></li><li><a href="#meetings">Minutes &amp; Agendas</a></li><li><a href="https://www.delnortecolorado.com/ordinances/">Ordinances</a></li><li><a href="https://www.delnortecolorado.com/municipal-court/">Municipal Court</a></li></ul></div>
+      <div><h2>Services</h2><ul><li><a href="https://www.colorado.gov/payment/delnorte">Pay Utilities</a></li><li><a href="#services">Permits &amp; Forms</a></li><li><a href="#utilities">Utility Rates</a></li><li><a href="#employment">Employment</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="#events">Meeting Calendar</a></li><li><a href="#parks">Parks &amp; Recreation</a></li><li><a href="#econ">Economic Development</a></li><li><a href="#accessibility">Accessibility Statement</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Town of Del Norte, Colorado</span><span>Concept preview prepared by DynamicDuo LLC · Built for WCAG 2.1 AA &amp; Colorado HB21-1110</span></div>
+  </div>
+</footer>
+
+<dialog id="docDialog" aria-labelledby="docDlgTitle">
+  <div class="dlg">
+    <header><h2 id="docDlgTitle" style="font-size:1.3rem"></h2><button type="button" class="close" data-close>Close</button></header>
+    <p id="docDlgMeta" style="color:var(--muted);font-size:.9rem"></p>
+    <div id="docDlgBody"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
