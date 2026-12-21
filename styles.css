@@ -52,10 +52,10 @@ nav.main + .hd-actions{margin-left:0}
 .alert a{color:#fff;font-weight:700}
 .alert button{background:transparent;border:2px solid #fff;color:#fff;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer}
 /* hero */
-.hero{position:relative;z-index:4;background:linear-gradient(160deg,#11271F 0%,#1B3A2F 55%,#27493B 100%);color:#fff;overflow:visible}
+.hero{position:relative;z-index:auto;isolation:auto;background:linear-gradient(160deg,#11271F 0%,#1B3A2F 55%,#27493B 100%);color:#fff;overflow:visible}
 .hero .mountains{overflow:hidden}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:30px 0 64px}
-.mountains{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:1}
+.hero .wrap{position:relative;z-index:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:30px 0 64px}
+.mountains{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:0;pointer-events:none}
 .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E8C27A;margin-bottom:14px}
 .hero h1{color:#fff;margin-bottom:14px;font-size:clamp(2.1rem,4vw,3.2rem)}
 .hero .lead{font-size:1.12rem;color:#E6E1D3;max-width:38rem;margin:0 0 20px}
@@ -249,7 +249,77 @@ dialog::backdrop{background:rgba(12,29,22,.65)}
 .doc>div{min-width:0}
 @media (max-width:900px){ .demo-strip .wrap{padding:5px 0;flex-wrap:wrap} }
 
-@media (min-width:901px){ .demo-strip .wrap{flex-wrap:nowrap} .demo-strip .wrap>span{white-space:nowrap} }
+@media (min-width:901px){ .demo-strip .wrap{flex-wrap:wrap} }
 .quick{margin-top:-40px}
 
 @media (min-width:901px){ .demo-strip{font-size:.74rem} .demo-strip button{padding:2px 10px;font-size:.74rem} }
+
+/* ===== QA fixes (Dec 21, 2026) ===== */
+/* Hero stacking: hero and its inner wrap no longer create stacking contexts, so the mountain
+   divider (z-index 0) paints above the hero background but below the quick-link cards (z-index 3),
+   while the search results (z-index 20) still paint above the cards. */
+.nowrap{white-space:nowrap}
+a[href^="tel:"]{white-space:nowrap}
+section[id],footer[id],div[id="employment"],div[id="utilities"],div[id="notices"],article[id]{scroll-margin-top:24px}
+.hero-card dd{overflow-wrap:break-word}
+/* Keep the brand name on one line on phones */
+@media (max-width:480px){
+  .brand{gap:8px}
+  .brand b{font-size:1.05rem;white-space:nowrap}
+  .brand small{font-size:.66rem;letter-spacing:.04em}
+  .brand svg{width:38px;height:38px}
+  .hd{gap:8px}
+}
+@media (max-width:360px){
+  #searchJump span{display:inline}
+  #searchJump{padding:7px 9px}
+  .menu-btn{padding:7px 9px}
+  .brand b{font-size:.98rem}
+  .brand svg{width:34px;height:34px}
+}
+/* "Contact via Town Hall" links shouldn't break awkwardly */
+.person a{white-space:nowrap;font-size:.84rem}
+@media (max-width:400px){ .person{padding:16px 8px} }
+.feature .body p a:not(.btn){white-space:nowrap}
+/* Rates table: keep figures on one line where they fit */
+table{width:100%}
+.table-scroll{overflow-x:auto}
+@media (max-width:400px){ th,td{padding:6px 7px} }
+/* Year filter stays with its label */
+.filters .yr{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media print{
+  .demo-strip,.hd-actions,.skip,.chips,.toast,dialog{display:none!important}
+  .hero{background:#1B3A2F!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .results{display:none!important}
+  nav.main{display:block!important;position:static!important}
+  a{color:inherit}
+  .doc,.ev,.qa,.side-card,.dept,.person,.feature,.cards li,.acc{break-inside:avoid}
+  section{padding:24px 0}
+}
+
+/* Hero meeting card: give the details column enough room on wide screens */
+@media (min-width:1101px){ .hero .wrap{grid-template-columns:1.05fr .95fr;gap:32px} .hero-card dl{grid-template-columns:auto 1fr} }
+@media (min-width:1025px) and (max-width:1100px){ .hero-card dl{grid-template-columns:1fr;gap:2px 0} .hero-card dd{margin-bottom:8px} }
+/* Stack labels above values when the card is narrow */
+@media (max-width:520px){ .hero-card dl{grid-template-columns:1fr;gap:2px 0} .hero-card dd{margin-bottom:8px} }
+/* 320 px phones: keep header and board cards inside the viewport */
+.people>*{min-width:0}
+@media (max-width:360px){
+  .hd-actions{flex:none}
+  #searchJump span{display:none}
+  .brand b{font-size:.92rem}
+  .brand small{font-size:.6rem}
+  .brand svg{width:32px;height:32px}
+  .people{grid-template-columns:1fr}
+}
+@media (max-width:360px){ .side-card .nowrap{white-space:normal} }
+/* Desktop nav labels stay on one line at mid widths */
+@media (min-width:1025px){ nav.main a{white-space:nowrap} }
+@media (min-width:1025px) and (max-width:1180px){ nav.main a{padding:9px 8px;font-size:.92rem} .hd{gap:12px} }
+@media (max-width:360px){ .brand small{letter-spacing:0;font-size:.58rem} }
+@media (min-width:1181px){ .brand small,.brand b{white-space:nowrap} }
+@media (min-width:1025px) and (max-width:1180px){ .brand small{font-size:.66rem;letter-spacing:.02em;white-space:nowrap} .brand b{font-size:1.15rem;white-space:nowrap} .brand svg{width:42px;height:42px} }
+/* Gold buttons keep dark text even inside colored cards (WCAG 1.4.3) */
+.side-card a.btn-gold, .side-card.light a.btn-gold, a.btn-gold{color:#2A1D05}
+/* Print: let the hero start on page 1 instead of leaving it mostly blank */
+@media print{ .hero .wrap{padding-top:16px;padding-bottom:90px} .hero-card{backdrop-filter:none} }

@@ -22,7 +22,7 @@
   </div>
 </div>
 
-<div class="utility">
+<div class="utility" role="region" aria-label="Town Hall contact and quick links">
   <div class="wrap">
     <span>Town Hall · 140 Spruce Street, Del Norte, CO 81132 · <a href="tel:7196572708">719-657-2708</a></span>
     <ul>
@@ -94,15 +94,15 @@
           </div>
         </div>
       </div>
-      <aside class="hero-card" aria-labelledby="nextMeeting">
+      <div class="hero-card" role="region" aria-labelledby="nextMeeting">
         <h2 id="nextMeeting">Next Town Board Meeting</h2>
         <dl>
-          <dt>When</dt><dd>Wednesday, January 13, 2027 · 6:00–8:00 pm</dd>
+          <dt>When</dt><dd><span class="nowrap">Wednesday, January 13, 2027</span><br><span class="nowrap">6:00–8:00 pm</span></dd>
           <dt>Where</dt><dd>Town Hall, 140 Spruce Street</dd>
-          <dt>Online</dt><dd><a href="https://us02web.zoom.us/j/87546017550">Join the Zoom meeting</a> (ID 875 4601 7550)</dd>
-          <dt>Schedule</dt><dd>Second Wednesday of every month at 6:00 pm</dd>
+          <dt>Online</dt><dd><a href="https://us02web.zoom.us/j/87546017550">Join the Zoom meeting</a><br><span class="nowrap">Meeting ID 875 4601 7550</span></dd>
+          <dt>Schedule</dt><dd><span class="nowrap">Second Wednesday of every month</span><br><span class="nowrap">6:00 pm</span></dd>
         </dl>
-      </aside>
+      </div>
     </div>
     <svg class="mountains" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M0 150 L160 70 L250 118 L380 40 L520 120 L640 62 L760 126 L900 52 L1040 122 L1180 76 L1310 128 L1440 84 L1440 190 L0 190 Z" fill="#2F5A48" opacity=".75"/>
@@ -139,8 +139,8 @@
             <button type="button" class="chip" data-type="minutes" aria-pressed="false">Minutes</button>
             <button type="button" class="chip" data-type="notice" aria-pressed="false">Public Notices</button>
             <button type="button" class="chip" data-type="planning" aria-pressed="false">Planning Commission</button>
-            <label class="lbl" for="yearFilter" style="margin-left:10px">Year:</label>
-            <select class="sel" id="yearFilter"><option value="all">All years</option><option value="2026" selected>2026</option><option value="2025">2025</option></select>
+            <span class="yr" style="margin-left:10px"><label class="lbl" for="yearFilter">Year:</label>
+            <select class="sel" id="yearFilter"><option value="all">All years</option><option value="2026" selected>2026</option><option value="2025">2025</option></select></span>
           </div>
           <p class="sr-only" id="docStatus" role="status" aria-live="polite"></p>
           <ul class="docs" id="docList"></ul>
@@ -259,7 +259,7 @@
           <div class="body">
             <h3>Parks, Riverfront &amp; Trails</h3>
             <p>The Del Norte Riverfront Project improves recreation, river access, and riparian habitat on the Rio Grande near North Park. Nearby favorites include Elephant Rocks, the BLM Bishop Rock area, and Del Norte Trails. Town parks are watered on Fridays.</p>
-            <p><a class="btn btn-outline" href="https://www.delnortecolorado.com/area-attractions-recreation/">Area Attractions &amp; Recreation</a> <a href="http://delnortetrails.org/">Del Norte Trails</a></p>
+            <p><a class="btn btn-outline" href="https://www.delnortecolorado.com/area-attractions-recreation/">Area Attractions &amp; Recreation</a> <a href="https://delnortetrails.org/">Del Norte Trails</a></p>
           </div>
         </article>
       </div>
@@ -287,7 +287,7 @@
       <div>
         <span class="kicker" style="color:#E8C27A">Accessibility</span>
         <h2 id="a11yTitle">Accessibility Statement</h2>
-        <p>The Town of Del Norte is committed to making its website usable by everyone, including people with visual, auditory, motor, and cognitive disabilities. This concept site is built to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, the technical standard referenced by Colorado House Bill 21-1110 and the State’s accessibility rules for government websites.</p>
+        <p>The Town of Del Norte is committed to making its website usable by everyone, including people with visual, auditory, motor, and cognitive disabilities. This concept site is built to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, the technical standard referenced by <span class="nowrap">Colorado House Bill 21-1110</span> and the State’s accessibility rules for government websites.</p>
         <ul class="checks">
           <li>Skip link and landmark regions</li>
           <li>Logical heading structure</li>
@@ -322,13 +322,13 @@
         <div class="side-card light">
           <h3>Del Norte Town Hall</h3>
           <address style="font-style:normal">140 Spruce Street<br>P.O. Box 249<br>Del Norte, CO 81132</address>
-          <p style="margin-top:10px">Phone: <a href="tel:7196572708">719-657-2708</a><br>Fax: 719-657-2035<br>Email: <a href="mailto:tdnadministrator@delnortecolorado.com">Town Administrator</a></p>
+          <p style="margin-top:10px">Phone: <a href="tel:7196572708">719-657-2708</a><br>Email: <a href="mailto:tdnadministrator@delnortecolorado.com">Town Administrator</a></p>
           <p><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=140+Spruce+Street+Del+Norte+CO+81132">Get directions on Google Maps</a></p>
         </div>
         <div class="side-card light">
           <h3>Report an Issue or Share a Suggestion</h3>
-          <p>Public Works welcomes reports of problems and suggestions. During business hours call Town Hall at 719-657-2708 or the Town Shop at 719-850-1968. After hours and weekends for water and sewer emergencies: 719-850-9911.</p>
-          <p>Public Works: 525 Oak Street · Monday–Thursday, 7:00 a.m.–5:00 p.m.</p>
+          <p>Public Works welcomes reports of problems and suggestions. During business hours call Town Hall at <span class="nowrap">719-657-2708</span> or the Town Shop at <span class="nowrap">719-850-1968</span>. After hours and weekends for water and sewer emergencies: <span class="nowrap">719-850-9911</span>.</p>
+          <p>Public Works: 150 Oak Street · <span class="nowrap">Monday–Thursday, 7:00 a.m.–5:00 p.m.</span></p>
           <p><a class="btn btn-outline" href="https://www.delnortecolorado.com/public-works/">Contact Public Works</a></p>
         </div>
       </div>
@@ -344,7 +344,7 @@
         <address style="font-style:normal">140 Spruce Street · P.O. Box 249<br>Del Norte, CO 81132<br><a href="tel:7196572708">719-657-2708</a></address>
         <p style="margin-top:10px">Rio Grande County · San Luis Valley, Colorado</p>
       </div>
-      <div><h2>Government</h2><ul><li><a href="#government">Town Board</a></li><li><a href="#meetings">Minutes &amp; Agendas</a></li><li><a href="https://www.delnortecolorado.com/ordinances/">Ordinances</a></li><li><a href="https://www.delnortecolorado.com/municipal-court/">Municipal Court</a></li></ul></div>
+      <div><h2>Government</h2><ul><li><a href="#government">Town Board</a></li><li><a href="#meetings">Agendas &amp; Minutes</a></li><li><a href="https://www.delnortecolorado.com/ordinances/">Ordinances</a></li><li><a href="https://www.delnortecolorado.com/municipal-court/">Municipal Court</a></li></ul></div>
       <div><h2>Services</h2><ul><li><a href="https://www.colorado.gov/payment/delnorte">Pay Utilities</a></li><li><a href="#services">Permits &amp; Forms</a></li><li><a href="#utilities">Utility Rates</a></li><li><a href="#employment">Employment</a></li></ul></div>
       <div><h2>Community</h2><ul><li><a href="#events">Meeting Calendar</a></li><li><a href="#parks">Parks &amp; Recreation</a></li><li><a href="#econ">Economic Development</a></li><li><a href="#accessibility">Accessibility Statement</a></li></ul></div>
     </div>

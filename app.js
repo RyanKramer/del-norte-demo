@@ -34,9 +34,9 @@ var docs = [
 ];
 var events = [
  {d:'2027-01-13', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
- {d:'2027-01-19', time:'5:00 pm', cat:'planning', title:'Planning Commission Board Meeting', where:'Town Hall (third Tuesday of every month)', sample:true},
+ {d:'2027-01-19', time:'5:00 pm', cat:'planning', title:'Planning Commission Meeting', where:'Town Hall (third Tuesday of every month)', sample:true},
  {d:'2027-02-10', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
- {d:'2027-02-16', time:'5:00 pm', cat:'planning', title:'Planning Commission Board Meeting', where:'Town Hall (third Tuesday of every month)', sample:true},
+ {d:'2027-02-16', time:'5:00 pm', cat:'planning', title:'Planning Commission Meeting', where:'Town Hall (third Tuesday of every month)', sample:true},
  {d:'2027-03-10', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
  {d:'2027-04-14', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
  {d:'2027-05-12', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
@@ -65,9 +65,9 @@ var board = [
 var depts = [
  ['Town Administrator / Town Clerk','Bernadette Martinez','719-657-2708','Records custodian, liquor licensing, elections, Board minutes.'],
  ['Town Treasurer','Eric Saavedra','719-657-2708','Accounts payable and receivable, payroll, financial reporting and budget.'],
- ['Public Works','Kevin Larimore · 525 Oak Street','719-657-3114','Streets, snow removal, water and sewer. After hours: 719-850-9911.'],
+ ['Public Works','Kevin Larimore · 150 Oak Street','719-657-3114','Streets, snow removal, water and sewer. After hours: 719-850-9911.'],
  ['Del Norte Police Department','Chief Frank Archuleta · 525 Grand Ave','719-657-2600','Non-emergency: 719-589-0810. Call 911 for emergencies.'],
- ['Del Norte Fire Protection District','Fire Chief Adelmo Trujillo · 790 Grand Ave','719-657-3662','100% volunteer department serving Del Norte since 1892.'],
+ ['Del Norte Fire Protection District','Fire Chief Adelmo Trujillo · 790 Grand Ave','719-657-3622','100% volunteer department serving Del Norte since 1892.'],
  ['Municipal Court','Judge Barbara Zollars · Court Clerk Nineah Martinez','719-657-2708','Town Hall, second door. Court fees payable online at colorado.gov/payment/delnorte.'],
  ['Cemetery','Town Hall','719-657-2708','Burial information; a minimum of three days is required for burials.'],
  ['Rio Grande County Building Department','Building permits','719-657-9472','The County issues building permits for Del Norte.'],
@@ -80,7 +80,7 @@ var faqs = [
  ['Who do I call for a water or sewer emergency after hours?','Call 719-850-9911 after hours and on weekends.'],
  ['What are the watering days?','Addresses north of Hwy 160: Monday, Wednesday and Saturday. South of Hwy 160: Tuesday, Thursday and Sunday. Watering times are 6–10 a.m. and 6–10 p.m. Fridays are reserved for Town parks.'],
  ['How do I request public records?','The Town Clerk is the Records Custodian. Visit Town Hall during normal business hours to request to view or receive copies of records.'],
- ['How do I get on a Town Board meeting agenda?','Use the Town of Del Norte Board Meeting Agenda Request Form, available on the Permits & Forms page, or call the Town Clerk’s office at 719-657-2708.']
+ ['How do I get on a Town Board meeting agenda?','Use the Town of Del Norte Board Meeting Agenda Request Form, listed in the Permits, Forms & Utilities section of this site, or call the Town Clerk’s office at 719-657-2708.']
 ];
 
 function fmtDate(d){ var p=d.split('-'); return {mon:M[+p[1]-1], day:+p[2], year:p[0], long:M[+p[1]-1]+' '+(+p[2])+', '+p[0]}; }
@@ -88,7 +88,7 @@ function typeLabel(x){ if(x.cancelled) return ['cancel','Cancelled']; if(x.type=
 
 var docType='all', docYear='2026', docLimit=6;
 function renderDocs(){
-  var list = docs.filter(function(x){ return (docType==='all'||x.type===docType) && (docYear==='all'||x.d.slice(0,4)===docYear); })
+  var list = docs.filter(function(x){ return (docType==='all'||x.type===docType||(docType==='minutes'&&x.sub==='minutes')) && (docYear==='all'||x.d.slice(0,4)===docYear); })
                  .sort(function(a,b){ return b.d.localeCompare(a.d); });
   var ul=$('#docList'), total=list.length;
   var more=$('#docMore');
@@ -112,13 +112,14 @@ $('#docMore').addEventListener('click', function(){ docLimit = docLimit<100 ? 10
 $$('.chip[data-type]').forEach(function(b){ b.addEventListener('click', function(){ docLimit=6; renderDocs(); }); });
 $('#yearFilter').addEventListener('change', function(){ docLimit=6; renderDocs(); });
 
-var dlg=$('#docDialog');
+var dlg=$('#docDialog'), dlgOpener=null;
 document.addEventListener('click', function(e){
   var b=e.target.closest('[data-doc]');
   if(b){ var x=docs[+b.dataset.doc], f=fmtDate(x.d), t=typeLabel(x);
     $('#docDlgTitle').textContent=x.title;
     $('#docDlgMeta').textContent=t[1]+' · '+f.long+' · PDF document';
     $('#docDlgBody').innerHTML='<p>'+esc(x.body)+'</p><p>This HTML summary gives screen-reader and mobile users the key facts without opening the PDF. On the live site, staff can add a short summary when uploading each document, and PDFs are checked for accessibility before posting.</p><p><a class="btn btn-outline" href="https://www.delnortecolorado.com/minutes-agendas/">Find this document on the current Town site</a></p>';
+    dlgOpener=b;
     dlg.showModal();
   }
   if(e.target.closest('[data-close]')){ e.target.closest('dialog').close(); }
@@ -228,6 +229,7 @@ list.addEventListener('click', function(e){
   if(a.dataset.openfaq!==undefined){ var fb=$('#faqBtn'+a.dataset.openfaq); if(fb.getAttribute('aria-expanded')==='false') fb.click(); }
   var target=$(a.getAttribute('href')); if(target){ setTimeout(function(){ if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); }, 50); }
 });
+dlg.addEventListener('close', function(){ if(dlgOpener && document.contains(dlgOpener)) dlgOpener.focus(); dlgOpener=null; });
 document.addEventListener('click', function(e){ if(!e.target.closest('.search')) box.hidden=true; });
 $('#searchJump').addEventListener('click', function(){ input.scrollIntoView({block:'center'}); input.focus(); });
 
