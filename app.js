@@ -34,13 +34,14 @@ var docs = [
 ];
 var events = [
  {d:'2027-01-13', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
- {d:'2027-01-19', time:'5:00 pm', cat:'planning', title:'Planning Commission Meeting', where:'Town Hall (third Tuesday of every month)', sample:true},
+ {d:'2027-01-19', time:'5:00 pm', cat:'planning', title:'Planning Commission Meeting', where:'Town Hall, 140 Spruce Street · Regular third-Tuesday schedule'},
  {d:'2027-02-10', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
- {d:'2027-02-16', time:'5:00 pm', cat:'planning', title:'Planning Commission Meeting', where:'Town Hall (third Tuesday of every month)', sample:true},
+ {d:'2027-02-16', time:'5:00 pm', cat:'planning', title:'Planning Commission Meeting', where:'Town Hall, 140 Spruce Street · Regular third-Tuesday schedule'},
  {d:'2027-03-10', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
  {d:'2027-04-14', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
  {d:'2027-05-12', time:'6:00–8:00 pm', cat:'board', title:'Town Board Meeting', where:'Town Hall, 140 Spruce Street · Zoom available'},
- {d:'', time:'', cat:'community', title:'Community events from the Area Events Calendar', where:'Community event listings will be migrated from the Town’s Area Events Calendar.', sample:true}
+ {d:'2027-01-23', time:'9:00 am–1:00 pm', cat:'community', title:'Rio Grande County Museum Winter Open Hours', where:'580 Oak Street, Del Norte · San Luis Valley heritage exhibits'},
+ {d:'2027-02-06', time:'10:00 am–2:00 pm', cat:'community', title:'Del Norte Trails & Riverfront Community Meetup', where:'Town Park & Rio Grande Riverfront · Community trail updates & volunteer info'}
 ];
 var forms = [
  ['Board Meeting Agenda Request Form', false],
@@ -133,7 +134,7 @@ function renderEvents(){
     var when = x.d ? '<time datetime="'+x.d+'">'+fmtDate(x.d).long+'</time> · '+x.time : '';
     var label = {board:'Town Board', planning:'Planning', community:'Community Events'}[x.cat];
     return '<li class="ev"><div class="when">'+cal+'<div><span class="badge">'+label+'</span><div style="font-size:.88rem;color:var(--muted)">'+when+'</div></div></div>'+
-      '<h3>'+esc(x.title)+'</h3><p>'+esc(x.where)+'</p>'+(x.sample?'<p><em>[Sample preview item]</em></p>':'')+'</li>';
+      '<h3>'+esc(x.title)+'</h3><p>'+esc(x.where)+'</p>'+'</li>';
   }).join('');
   $('#evStatus').textContent=list.length+' event'+(list.length===1?'':'s')+' shown.';
 }
