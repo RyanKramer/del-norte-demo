@@ -148,8 +148,8 @@ function renderForms(q){
   var list=forms.filter(function(f){ return f[0].toLowerCase().indexOf(q)>-1; });
   $('#formList').innerHTML=list.length ? list.map(function(f){
     return '<li><b>Town of Del Norte '+esc(f[0])+'</b><div class="row">'+
-      (f[2]?'':'<a href="https://www.delnortecolorado.com/forms/" aria-label="Download printable '+esc(f[0])+' (PDF)">Printable PDF</a>')+
-      (f[1]?'<a href="https://www.delnortecolorado.com/forms/" aria-label="Fill out '+esc(f[0])+' online">Fill online</a>':'')+'</div></li>';
+      (f[2]?'':'<a href="https://www.delnortecolorado.com/forms/" aria-label="Printable PDF: download '+esc(f[0])+' (PDF)">Printable PDF</a>')+
+      (f[1]?'<a href="https://www.delnortecolorado.com/forms/" aria-label="Fill online: '+esc(f[0])+'">Fill online</a>':'')+'</div></li>';
   }).join('') : '<li class="empty">No forms match “'+esc(q)+'”.</li>';
   $('#formStatus').textContent=list.length+' form'+(list.length===1?'':'s')+' shown.';
 }
@@ -158,7 +158,7 @@ renderForms('');
 
 $('#boardList').innerHTML=board.map(function(p){
   var ini=p[0].split(' ').map(function(w){return w[0];}).join('');
-  return '<li class="person"><div class="avatar" aria-hidden="true">'+ini+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span><a href="https://www.delnortecolorado.com/town-board/" aria-label="Contact '+p[0]+' via the Town Board page">Contact via Town Hall</a></li>';
+  return '<li class="person"><div class="avatar" aria-hidden="true">'+ini+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span><a href="https://www.delnortecolorado.com/town-board/" aria-label="Contact via Town Hall: '+p[0]+' on the Town Board page">Contact via Town Hall</a></li>';
 }).join('');
 $('#deptGrid').innerHTML=depts.map(function(d){
   return '<div class="dept"><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><p><a href="tel:'+d[2].replace(/\D/g,'')+'">'+d[2]+'</a></p><p style="color:var(--muted)">'+esc(d[3])+'</p></div>';

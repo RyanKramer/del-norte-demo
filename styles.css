@@ -323,3 +323,15 @@ table{width:100%}
 .side-card a.btn-gold, .side-card.light a.btn-gold, a.btn-gold{color:#2A1D05}
 /* Print: let the hero start on page 1 instead of leaving it mostly blank */
 @media print{ .hero .wrap{padding-top:16px;padding-bottom:90px} .hero-card{backdrop-filter:none} }
+
+/* Mobile polish: keep utility links on one line */
+@media (max-width: 640px) {
+  .utility .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 0; }
+  .utility ul { flex-wrap: nowrap; gap: 14px; }
+  .utility ul a { white-space: nowrap; }
+  .utility { font-size: 0.84rem; }
+}
+@media (max-width: 359px) {
+  .utility ul { gap: 8px; }
+  .utility { font-size: 0.72rem; letter-spacing: -0.01em; }
+}
